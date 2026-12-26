@@ -1,4 +1,4 @@
-import { start } from './engine.js';
+import { start } from './set.js';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const root = document.body.dataset.root;
 
@@ -8,7 +8,7 @@ const menu = (on) => { head.classList.toggle('open', on); burger.setAttribute('a
 burger.addEventListener('click', () => menu(!head.classList.contains('open')));
 head.addEventListener('click', (e) => { if (e.target.closest('nav a')) menu(false); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') menu(false); });
-const bar = () => head.classList.toggle('on', scrollY > innerHeight * 0.7); addEventListener('scroll', bar, { passive: true }); bar();
+const bar = () => head.classList.toggle('on', scrollY > 20); addEventListener('scroll', bar, { passive: true }); bar();
 
 /* films: play in the page, or fall back to the YouTube link */
 for (const s of $$('.screen')) $('.play', s).addEventListener('click', (e) => {
@@ -34,11 +34,11 @@ for (const d of $$('[data-desk]')) {
   const draw = () => {
     const list = scenesOf(note.value), own = note.value !== first; let out;
     if (!list.length) out = [el('p', { className: 'small', textContent: 'Write a sentence to begin.' })];
-    else if (tab === 0) out = list.map((s) => el('div', { className: 'sc' }, el('b', { textContent: `${s.n}  ${s.ext ? 'EXT.' : 'INT.'} ${s.place}, ${s.time}` }), el('p', { textContent: s.text })));
-    else if (tab === 1) out = [el('div', { className: 'shots' }, ...list.map((s) => {
+    else if (tab === 1) out = list.map((s) => el('div', { className: 'sc' }, el('b', { textContent: `${s.n}  ${s.ext ? 'EXT.' : 'INT.'} ${s.place}, ${s.time}` }), el('p', { textContent: s.text })));
+    else if (tab === 0) out = [el('div', { className: 'shots' }, ...list.map((s) => {
       const box = el('div'), [name, a, b] = SIZES[s.size];
       if (!own && kibo[s.n - 1]) box.append(el('img', { src: `${d.dataset.root}img/${kibo[s.n - 1]}.webp`, alt: '' }));
-      else box.innerHTML = `<svg viewBox="0 0 400 170" fill="none" stroke="#fff" stroke-width="1.5" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${a}"/><path d="${b}"/>${s.ext ? '<path stroke="#2f6bff" d="M0 128l70-40 60 34 80-52 90 58 50-26 50 26"/>' : '<path stroke="#2f6bff" d="M20 20h80v66H20zM60 20v66M20 53h80"/>'}</svg>`;
+      else box.innerHTML = `<svg viewBox="0 0 400 170" fill="none" stroke="#0b0c0e" stroke-width="1.5" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${a}"/><path d="${b}"/>${s.ext ? '<path stroke="#4db1ea" d="M0 128l70-40 60 34 80-52 90 58 50-26 50 26"/>' : '<path stroke="#4db1ea" d="M20 20h80v66H20zM60 20v66M20 53h80"/>'}</svg>`;
       return el('figure', {}, box, el('figcaption', { className: 'small' }, el('span', { textContent: `${s.n}. ${name}, about ${s.secs} seconds` }), s.text)); }))];
     else {
       const by = new Map(); for (const s of list) { const k = s.place + s.time; by.set(k, [...(by.get(k) || []), s]); }
@@ -52,7 +52,9 @@ for (const d of $$('[data-desk]')) {
   note.addEventListener('input', draw); draw();
 }
 
-/* the 3D world */
-const num = (v) => (v == null ? undefined : +v);
-const scenes = $$('[data-shape]').map((e) => ({ el: e, shape: e.dataset.shape, side: num(e.dataset.side), tilt: num(e.dataset.tilt), turn: num(e.dataset.turn), gain: num(e.dataset.gain), size: num(e.dataset.size), back: !!e.dataset.back, write: !!e.dataset.write }));
-start($('#world'), { root, scenes, still: /[?&]still/.test(location.search) }).then((w) => { window.uga = w; }).catch((e) => { console.warn('3D is off:', e.message); document.body.classList.add('flat'); });
+/* the 3D set */
+for (const st of $$('[data-stage]')) {
+  const caps = $$('.cap', st);
+  st.addEventListener('shot', (e) => caps.forEach((c, i) => c.classList.toggle('on', caps.length > 1 ? (c.classList.contains('over') ? e.detail.p > 0.84 : Math.abs(e.detail.p - i) < (i ? 0.3 : 0.24)) : true)));
+  start($('canvas', st), { stage: st, shots: st.dataset.stage.split(' '), root, still: /[?&]still/.test(location.search) }).then((w) => { window.uga = w; }).catch((e) => { console.warn('3D is off:', e.message); document.body.classList.add('flat'); st.style.setProperty('--n', 0); });
+}
