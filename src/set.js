@@ -1,4 +1,4 @@
-// The 3D film set: a rooftop in Visakhapatnam drawn in black ink on white, with washes of sky blue.
+// The 3D film set: a rooftop by the sea drawn in black ink on white, with washes of sky blue.
 // Every page looks at the same set from its own camera positions (see SHOTS).
 import * as THREE from 'three';
 import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
@@ -151,7 +151,7 @@ const K0 = [3.4, 7.2, -9], BUS = 1.5;
 export const SHOTS = {
   home: { eye: [9.8, 7.2, 19], at: [0.4, 0.6, -5], drop: 0.29, kite: [10.6, 8.6, -9], phone: { eye: [10, 9.6, 25], at: [1.8, 0.2, -5], drop: 0.2 } },
   monitor: { monitor: true, kite: [4.6, 7.4, -9] },
-  kibo: { eye: [2.6, 4, 9.4], at: [-1, 4.7, -6], side: 0.2, kite: [-0.6, 5.6, -2.4], ks: 1.35, phone: { eye: [1, 4.4, 15], at: [-0.6, 4.6, -6], drop: 0.12 } },
+  kibo: { eye: [2.6, 4, 9.4], at: [-1, 4.7, -6], side: 0.2, kite: [-0.6, 5.6, -2.4], ks: 1.35, phone: { eye: [1, 4.4, 15], at: [-0.6, 4.6, -6], drop: 0.17 } },
   made: { eye: [2.4, 2.1, 7.4], at: [1.2, 1.5, 0], side: -0.18, kite: [1.2, 1.75, 0.4], ks: 0.95, lie: 0.16, phone: { drop: 0.14, eye: [1.8, 2.2, 11] } },
   flight: { eye: [5.6, 13, 16], at: [2.4, 5.5, -14], side: 0.2, kite: [4.4, 10.4, -4], ks: 1.2, phone: { drop: 0.12, eye: [5, 13, 21] } },
   gone: { eye: [3.4, 1.9, 4.6], at: [2.4, 1.9, -9], side: -0.17, kite: [8, 8.6, -34], ks: 1, cut: true, phone: { drop: 0.12 } },
@@ -164,7 +164,7 @@ export const SHOTS = {
   sky: { eye: [2, 8, 18], at: [1, 9.6, -20], side: 0.14, kite: [40, 40, -60], lights: true, fire: 1, phone: { drop: 0.12 } },
   after: { eye: [9, 10, 19], at: [-1, 0.4, -8], side: -0.12, kite: [40, 40, -60], lights: true, fire: 0, phone: { drop: 0.12 } },
   crew: { eye: [2.6, 2.6, 7.6], at: [-0.6, 1.9, -1], side: 0.17, kite: [5, 9, -20], phone: { eye: [2, 2.8, 10.5], drop: 0.12 } },
-  slate: { eye: [3.4, 3.2, 5], at: [1.2, 1.4, -4], side: 0.18, kite: [5, 8, -16], phone: { drop: 0.12, eye: [3, 3.6, 8] } },
+  slate: { eye: [4.6, 3.3, 9.4], at: [1.7, 1.5, -2], side: 0.2, kite: [40, 8, -16], phone: { drop: 0.12, eye: [3, 3.6, 8] } },
   high: { eye: [-9, 15, 20], at: [3.5, -3, -9], side: 0.12, kite: [3, 9, -6], phone: { drop: 0.12, eye: [-10, 18, 28] } },
 };
 
