@@ -190,7 +190,7 @@ async function fromPhoto(s, src, { width = 5.6, depth = 0.5, power = 1.6, floor 
   s.dust = 0.05;
   return s.fill(1, () => { let i, j, l; do { i = (R() * w) | 0; j = (R() * h) | 0; l = Math.max(0, L(i, j) - floor); } while (R() > Math.pow(l, power) || skip?.(i / w, j / h)); return [((i + R()) / w - 0.5) * width, (0.5 - (j + R()) / h) * width * (h / w), (l - 0.5) * depth, 0, bright * (0.45 + l * 0.8), 0, 0]; });
 }
-const photos = { board: ['r-board.webp', { width: 5.4, depth: 0.1, power: 2, floor: 0.24, bright: 1.1, skip: (u, v) => u > 0.705 && v < 0.27 }], face: ['d-wheel.webp', { width: 6, depth: 0.7 }] };
+const photos = { board: ['r-board.webp', { width: 5.4, depth: 0.1, power: 2, floor: 0.24, bright: 1.1, skip: (u, v) => (u > 0.705 && v < 0.27) || (u > 0.56 && v < 0.08) || (u > 0.695 && v < 0.12) }], face: ['d-wheel.webp', { width: 6, depth: 0.7 }] };
 
 export async function shape(name, root) {
   const s = new Shape(name), p = photos[name];
