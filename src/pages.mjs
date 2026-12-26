@@ -56,7 +56,7 @@ export const film = (f, r) => {
   return `
 <section class="beat title" data-shape="${f.shape}"${data({ side: 1, ...pose[f.shape] })}><div class="copy"><h1>${f.title}</h1>${f.telugu ? `<p class="te" lang="te">${f.telugu}</p>` : ''}
   <p class="big">${f.line}</p><p class="meta">${f.english ? f.english + '. ' : ''}${f.year}, ${f.length} minutes, ${f.language}</p><a class="btn" href="#watch">Watch the film</a></div></section>
-${f.beats.map((b) => `<section class="beat" data-shape="${b.shape}"${data({ side: b.side, tilt: b.tilt, turn: b.turn, gain: b.gain, back: b.back ? 1 : null })}><div class="copy${b.side < 0 ? ' right' : ''}"><h2>${b.h}</h2><p class="big">${b.p}</p>${b.still ? img(r, b.still, b.alt, 'still') : ''}</div></section>`).join('')}
+${f.beats.map((b) => `<section class="beat" data-shape="${b.shape}"${data({ side: b.side, tilt: b.tilt, turn: b.turn, gain: b.gain, size: b.size, back: b.back ? 1 : null })}><div class="copy${b.side < 0 ? ' right' : ''}"><h2>${b.h}</h2><p class="big">${b.p}</p>${b.still ? img(r, b.still, b.alt, 'still') : ''}</div></section>`).join('')}
 <section class="watch" id="watch" data-cover><div class="in"><div class="screen" data-video="${f.videos[0][1]}">${img(r, f.still, f.alt)}<a class="play" href="https://www.youtube.com/watch?v=${f.videos[0][1]}" aria-label="Play ${f.title}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg></a></div>
   <div class="links">${f.videos.map(([t, id]) => more(`https://www.youtube.com/watch?v=${id}`, t + ' on YouTube')).join('')}</div></div></section>
 <section class="white" data-cover><div class="in making"><div><h2>${f.making.h}</h2><p class="big">${f.making.p}</p></div>${img(r, f.making.still, f.making.alt)}

@@ -54,5 +54,5 @@ for (const d of $$('[data-desk]')) {
 
 /* the 3D world */
 const num = (v) => (v == null ? undefined : +v);
-const scenes = $$('[data-shape]').map((e) => ({ el: e, shape: e.dataset.shape, side: num(e.dataset.side), tilt: num(e.dataset.tilt), turn: num(e.dataset.turn), gain: num(e.dataset.gain), back: !!e.dataset.back, write: !!e.dataset.write }));
+const scenes = $$('[data-shape]').map((e) => ({ el: e, shape: e.dataset.shape, side: num(e.dataset.side), tilt: num(e.dataset.tilt), turn: num(e.dataset.turn), gain: num(e.dataset.gain), size: num(e.dataset.size), back: !!e.dataset.back, write: !!e.dataset.write }));
 start($('#world'), { root, scenes, still: /[?&]still/.test(location.search) }).then((w) => { window.uga = w; }).catch((e) => { console.warn('3D is off:', e.message); document.body.classList.add('flat'); });

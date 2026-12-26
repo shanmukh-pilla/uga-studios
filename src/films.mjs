@@ -21,11 +21,11 @@ export const films = [
     videos: [['Watch the film', 'yEu3Ax1HCYI']],
     beats: [
       { shape: 'board', h: 'Tomorrow is Republic Day.', p: 'The teacher writes it on the board. Subhas has not done his homework.', still: 'r-board', alt: 'Chalk writing on a blackboard: Profession? 26th Jan Republic Day', side: 1 },
-      { shape: 'door', h: 'He asks his mother what India is.', p: '“It is nothing but whatever you are seeing and listening.”', side: -1 },
-      { shape: 'bus', h: 'So he looks out of the bus.', p: 'A tea stall. A crowd crossing the road. Someone asking for change. A man on the phone, talking politics.', still: 'r-window', alt: 'The boy in silhouette, looking out of a bus window', side: 1, turn: -0.28 },
+      { shape: 'door', h: 'He asks his mother what India is.', p: '“It is nothing but whatever you are seeing and listening.”', side: -1, size: 0.84 },
+      { shape: 'bus', h: 'So he looks out of the bus.', p: 'A tea stall. A crowd crossing the road. Someone asking for change. A man on the phone, talking politics.', still: 'r-window', alt: 'The boy in silhouette, looking out of a bus window', side: 1, turn: -0.28, size: 0.86 },
       { shape: 'notebook', h: 'And he writes down what he sees.', p: 'By the time he is back in class, he has an answer.', still: 'r-desk', alt: 'The boy writing at a school desk by a window', side: -1, tilt: -0.75, turn: 0.2 },
     ],
-    making: { h: 'A two-minute film about one question.', p: 'The classroom scenes thank Sri Rama Krishna School. The rest happens out in the city: on the bus, at the tea stall, on the street. The blue in this whole website is taken from the pen he writes with.', still: 'r-pen', alt: 'The blue pen on the page' },
+    making: { h: 'A two-minute film about one question.', p: 'It starts and ends in a classroom. In between it goes out into the city: onto the bus, past the tea stall, into the crowd. The blue in this whole website is taken from the pen he writes with.', still: 'r-pen', alt: 'The blue pen on the page' },
     credits: [['Written, directed and edited by', 'Yogendra Koyelada'], ['Visuals', 'Shanmukh Pilla'], ['Assistant director', 'Subham'], ['Subhas', 'Gowtham'], ['Teacher', 'Tharun'], ['Thanks to', 'Sri Rama Krishna School']],
   },
   {
@@ -37,7 +37,7 @@ export const films = [
       { shape: 'burst', back: true, h: 'Memory runs backwards.', p: 'The light, the noise and the smoke are pulled back into one spark.', side: 1 },
       { shape: 'face', h: 'And there he is.', p: 'The boy he used to be, with a grin too big for the frame.', still: 'd-smile', alt: 'A boy grinning up at the camera', side: -1, gain: 0.5 },
       { shape: 'ring', back: true, h: 'A line of light.', p: 'It is the only bright thing in the shot, and it is enough.', still: 'd-wheel', alt: 'The boy beside a curved line of light', side: 1, turn: 0.35 },
-      { shape: 'boy', h: 'One terrace, one afternoon.', p: 'Childhood, the way it stays with you: in black and white, and always in motion.', still: 'd-wave', alt: 'The boy laughing on a terrace, his hand a blur', side: -1, gain: 0.5 },
+      { shape: 'sparkler', h: 'One terrace, one afternoon.', p: 'Childhood, the way it stays with you: in black and white, and always in motion.', still: 'd-wave', alt: 'The boy laughing on a terrace, his hand a blur', side: -1 },
     ],
     making: { h: 'Shot from start to finish on an iPhone SE.', p: 'This was 2021. We had a phone, a terrace and a story, and that was enough to finish a film in two languages.', still: 'd-throw', alt: 'The boy throwing his hand forward on the terrace' },
     credits: [['Written, narrated and directed by', 'K. Yogendra'], ['Visuals and editing', 'Shanmukh Pilla'], ['Cast', 'Subham, Praveen'], ['Uga filmmakers', 'Varun Kumar Pilla']],

@@ -169,6 +169,7 @@ const make = {
     s.fill(0.16, () => [lerp(-1.15, 0.75, R()), lerp(-0.75, 0.5, R()), 0.4, 0, 0.3, 0, 0]);
     const lens = (x, r) => curve((u) => [x, -0.12 + Math.sin(u * TAU) * r, Math.cos(u * TAU) * r]);
     for (const [x, r] of [[0.75, 0.32], [1.15, 0.32], [1.2, 0.42], [1.55, 0.46]]) s.line(lens(x, r), { w: 0.03 });
+    for (let i = 0; i < 8; i++) { const c = Math.cos((i / 8) * TAU), n = Math.sin((i / 8) * TAU); s.line([[0.75, -0.12 + n * 0.32, c * 0.32], [1.15, -0.12 + n * 0.32, c * 0.32], [1.2, -0.12 + n * 0.42, c * 0.42], [1.55, -0.12 + n * 0.46, c * 0.46]], { w: 0.008, op: 0.6 }); }
     s.fill(0.06, () => { const a = R() * TAU, r = Math.sqrt(R()) * 0.42; return [1.52, -0.12 + Math.sin(a) * r, Math.cos(a) * r, 1, 1.4, 0, 0]; });
     s.fill(0.13, () => { const u = R(), a = R() * TAU, r = Math.sqrt(R()) * (0.42 + u * 0.85); return [1.6 + u * 2.6, -0.12 + Math.sin(a) * r, Math.cos(a) * r, 1, 0.75 * (1 - u), 0, 0]; });
     for (const [cx, cy, r, id] of [[-0.72, 1.12, 0.62, 12], [0.42, 1.02, 0.52, 13]]) {
@@ -182,14 +183,14 @@ const make = {
 };
 
 // Grains that rebuild a real frame of a film: more grains where the frame is brighter.
-async function fromPhoto(s, src, { width = 5.6, depth = 0.5, power = 1.6, floor = 0.06, bright = 1 }) {
+async function fromPhoto(s, src, { width = 5.6, depth = 0.5, power = 1.6, floor = 0.06, bright = 1, skip }) {
   const im = new Image(); im.src = src; await im.decode();
   const c = document.createElement('canvas'), w = (c.width = 300), h = (c.height = Math.round((300 * im.height) / im.width)), x = c.getContext('2d');
   x.drawImage(im, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data, L = (i, j) => d[(j * w + i) * 4] / 255;
   s.dust = 0.05;
-  return s.fill(1, () => { let i, j, l; do { i = (R() * w) | 0; j = (R() * h) | 0; l = Math.max(0, L(i, j) - floor); } while (R() > Math.pow(l, power)); return [((i + R()) / w - 0.5) * width, (0.5 - (j + R()) / h) * width * (h / w), (l - 0.5) * depth, 0, bright * (0.45 + l * 0.8), 0, 0]; });
+  return s.fill(1, () => { let i, j, l; do { i = (R() * w) | 0; j = (R() * h) | 0; l = Math.max(0, L(i, j) - floor); } while (R() > Math.pow(l, power) || skip?.(i / w, j / h)); return [((i + R()) / w - 0.5) * width, (0.5 - (j + R()) / h) * width * (h / w), (l - 0.5) * depth, 0, bright * (0.45 + l * 0.8), 0, 0]; });
 }
-const photos = { board: ['r-board.webp', { width: 5.4, depth: 0.1, power: 2.2, floor: 0.3, bright: 1.1 }], face: ['d-wheel.webp', { width: 6, depth: 0.7 }], boy: ['d-throw.webp', { width: 6, depth: 0.7 }] };
+const photos = { board: ['r-board.webp', { width: 5.4, depth: 0.1, power: 2, floor: 0.24, bright: 1.1, skip: (u, v) => u > 0.705 && v < 0.27 }], face: ['d-wheel.webp', { width: 6, depth: 0.7 }] };
 
 export async function shape(name, root) {
   const s = new Shape(name), p = photos[name];
